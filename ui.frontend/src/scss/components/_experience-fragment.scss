@@ -1,0 +1,38 @@
+// AEM Core Component: Experience Fragment (BEM)
+// Wraps XF content (typically header/footer) with consistent structure
+
+.cmp-experiencefragment {
+  width: 100%;
+
+  // Header XF variant
+  &--header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: $color-background;
+    border-bottom: 1px solid $color-border;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  // Footer XF variant
+  &--footer {
+    background: $color-text;
+    color: $color-background;
+    padding: $spacing-xl 0;
+
+    a {
+      color: $color-primary;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-primary-hover;
+      }
+    }
+  }
+
+  &__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: $spacing-md $spacing-lg;
+  }
+}

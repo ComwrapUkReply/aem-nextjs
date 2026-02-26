@@ -1,0 +1,17 @@
+// AEM Core Component: Image (BEM)
+
+.cmp-image {
+  display: block;
+  margin: 0 0 $spacing-md;
+
+  &__image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.5rem;
+  }
+
+  a {
+    display: block;
+  }
+}

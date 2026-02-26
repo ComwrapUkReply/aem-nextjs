@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/wknd-next" mode="merge"/>
+    <filter root="/content/wknd-next" mode="merge"/>
+    <filter root="/content/dam/wknd-next" mode="merge">
+        <exclude pattern="/content/dam/wknd-next(/.*)?"/>
+        <include pattern="/content/dam/wknd-next/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/wknd-next/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/wknd-next" mode="merge"/>
+</workspaceFilter>

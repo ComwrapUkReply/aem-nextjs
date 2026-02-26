@@ -1,0 +1,17 @@
+{
+  "alloworigin": ["http://localhost:3000"],
+  "allowedpaths": ["/(content|conf)/wknd-next.*", "/graphql/.*"],
+  "supportedheaders": [
+    "Authorization",
+    "Origin",
+    "Accept",
+    "X-Requested-With",
+    "Content-Type",
+    "Access-Control-Request-Method",
+    "Access-Control-Request-Headers"
+  ],
+  "supportedmethods": ["GET", "HEAD", "POST", "OPTIONS"],
+  "maxage:Integer": 1800,
+  "supportscredentials": true,
+  "alloworiginregexp": []
+}

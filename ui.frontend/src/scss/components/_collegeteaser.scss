@@ -1,0 +1,66 @@
+.cmp-collegeteaser {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  @media (min-width: $breakpoint-lg) {
+    gap: $spacing-lg;
+  }
+
+  &__column {
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  &__content-wrapper {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  &__card {
+    width: 100%;
+    padding: $spacing-md $spacing-lg;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+  }
+
+  &__pretitle {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      @include link-hover;
+    }
+  }
+
+  &__actions {
+    margin-top: $spacing-sm;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: 0.875rem;
+  }
+}
+

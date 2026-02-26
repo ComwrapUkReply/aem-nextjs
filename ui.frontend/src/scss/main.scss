@@ -1,0 +1,21 @@
+// Shared AEM component styles - entry point
+// Imported by Next.js (next-js/styles/index.scss) and can be compiled for AEM clientlibs
+
+@import 'variables';
+@import 'mixins';
+
+@import 'components/title';
+@import 'components/text';
+@import 'components/image';
+@import 'components/teaser';
+@import 'components/button';
+@import 'components/separator';
+@import 'components/breadcrumb';
+@import 'components/navigation';
+@import 'components/list';
+@import 'components/download';
+@import 'components/experience-fragment';
+@import 'components/carousel';
+@import 'components/herobanner';
+@import 'components/adventurelist';
+@import 'components/collegeteaser';

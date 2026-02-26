@@ -1,0 +1,21 @@
+// AEM Core Component: Text (BEM)
+
+.cmp-text {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $color-text;
+  margin: 0 0 $spacing-md;
+
+  p {
+    margin: 0 0 $spacing-sm;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a {
+    color: $color-primary;
+    @include link-hover;
+  }
+}

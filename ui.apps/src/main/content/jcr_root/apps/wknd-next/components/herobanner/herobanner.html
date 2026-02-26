@@ -1,0 +1,22 @@
+<!--/* HTL template for AEM preview rendering. Next.js renders the actual frontend. */-->
+<sly data-sly-use.model="com.szymon.wkndnext.core.models.HeroBannerModel"/>
+<div class="cmp-herobanner" data-cmp-is="herobanner">
+    <div data-sly-test="${model.backgroundImage}"
+         style="background-image: url('${model.backgroundImage @ context='uri'}'); background-size: cover; background-position: center; min-height: 400px; display: flex; align-items: center; justify-content: center;">
+        <div style="text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+            <h1 data-sly-test="${model.heading}">${model.heading}</h1>
+            <p data-sly-test="${model.description}">${model.description}</p>
+            <a data-sly-test="${model.ctaLabel && model.ctaLink}" href="${model.ctaLink}"
+               style="display: inline-block; padding: 12px 24px; background: #ffb300; color: #333; text-decoration: none; border-radius: 4px; margin-top: 16px;">
+                ${model.ctaLabel}
+            </a>
+        </div>
+    </div>
+    <div data-sly-test="${!model.backgroundImage}"
+         style="min-height: 400px; display: flex; align-items: center; justify-content: center; background: #333;">
+        <div style="text-align: center; color: white;">
+            <h1 data-sly-test="${model.heading}">${model.heading}</h1>
+            <p data-sly-test="${model.description}">${model.description}</p>
+        </div>
+    </div>
+</div>

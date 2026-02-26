@@ -1,0 +1,14 @@
+{
+  "name": "wknd-next-ui-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compiles shared SCSS for AEM clientlib-site authoring preview",
+  "scripts": {
+    "build": "sass src/scss/main.scss dist/css/site.css --no-source-map --style=compressed",
+    "build:dev": "sass src/scss/main.scss dist/css/site.css --source-map --style=expanded",
+    "watch": "sass --watch src/scss/main.scss dist/css/site.css --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

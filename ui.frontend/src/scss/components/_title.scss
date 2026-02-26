@@ -1,0 +1,18 @@
+// AEM Core Component: Title (BEM)
+// .cmp-title is the block; modifiers for type (h1–h6) can be applied via class or element
+
+.cmp-title {
+  font-family: $font-family-base;
+  color: $color-text;
+  margin: 0 0 $spacing-md;
+
+  &__text {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    @include link-hover;
+  }
+}

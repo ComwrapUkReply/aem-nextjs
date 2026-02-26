@@ -1,0 +1,14 @@
+// Reusable mixins for shared AEM component styles
+
+@import 'variables';
+
+@mixin focus-ring {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+@mixin link-hover {
+  &:hover {
+    color: darken($color-primary, 10%);
+  }
+}

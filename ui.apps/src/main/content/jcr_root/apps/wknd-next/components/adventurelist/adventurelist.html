@@ -1,0 +1,14 @@
+<!--/* HTL template for AEM preview. Actual rendering is done by Next.js using CF data from GraphQL. */-->
+<div class="cmp-adventurelist" data-sly-use.model="com.szymon.wkndnext.core.models.AdventureListModel"
+     data-cmp-is="adventurelist">
+    <p style="padding: 24px; background: #f5f5f5; border: 1px dashed #ccc; text-align: center; color: #666;">
+        <strong>Adventure List</strong><br/>
+        <sly data-sly-test="${model.activityFilter}">
+            Activity Filter: ${model.activityFilter}<br/>
+        </sly>
+        <sly data-sly-test="${model.maxItems > 0}">
+            Max Items: ${model.maxItems}<br/>
+        </sly>
+        <em>Content rendered by Next.js from Content Fragment GraphQL data.</em>
+    </p>
+</div>
