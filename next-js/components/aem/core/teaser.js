@@ -16,7 +16,17 @@ import aemHeadlessClient from '../../../lib/aem-headless-client';
  */
 const VALID_HEADING_LEVELS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 
-const AemTeaser = ({ title, pretitle, description, titleType = 'h2', imagePath, linkURL, actions, id }) => {
+const AemTeaser = ({
+  title,
+  pretitle,
+  description,
+  titleType = 'h2',
+  imagePath,
+  linkURL,
+  actions,
+  id,
+  appliedCssClassNames,
+}) => {
   if (!title && !description && !imagePath) {
     return null;
   }
@@ -24,9 +34,94 @@ const AemTeaser = ({ title, pretitle, description, titleType = 'h2', imagePath, 
   const HeadingTag = VALID_HEADING_LEVELS.has(titleType) ? titleType : 'h2';
   const resolvedImage = imagePath ? aemHeadlessClient.serveFromAem(imagePath) : null;
   const ctaActions = Array.isArray(actions) ? actions : [];
+  const rawStyleClasses = typeof appliedCssClassNames === 'string' ? appliedCssClassNames : '';
+  const styleClasses = rawStyleClasses.trim();
+  const rootClasses = ['cmp-teaser'];
+
+  if (styleClasses) {
+    rootClasses.push(styleClasses);
+  }
+
+  const isCollegeVariant = styleClasses.split(/\s+/).includes('cmp-teaser--college');
+
+  if (isCollegeVariant) {
+    return (
+      <section id={id} className={rootClasses.join(' ')}>
+        <div className="cmp-teaser__column">
+          {resolvedImage && (
+            <img
+              src={resolvedImage}
+              alt={title || ''}
+              className="cmp-teaser__image"
+              loading="lazy"
+            />
+          )}
+        </div>
+        <div className="cmp-teaser__column">
+          {resolvedImage && (
+            <img
+              src={resolvedImage}
+              alt={title || ''}
+              className="cmp-teaser__image"
+              loading="lazy"
+            />
+          )}
+        </div>
+        <div className="cmp-teaser__column">
+          {resolvedImage && (
+            <img
+              src={resolvedImage}
+              alt={title || ''}
+              className="cmp-teaser__image"
+              loading="lazy"
+            />
+          )}
+          <div className="cmp-teaser__content-wrapper">
+            <div className="cmp-teaser__card">
+              {pretitle && (
+                <div className="cmp-teaser__pretitle">
+                  {pretitle}
+                </div>
+              )}
+              {title && (
+                <HeadingTag className="cmp-teaser__title">
+                  {linkURL ? (
+                    <a href={linkURL}>
+                      {title}
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </HeadingTag>
+              )}
+              {description && (
+                <div
+                  className="cmp-teaser__description"
+                  // Description is authored HTML from AEM.
+                  dangerouslySetInnerHTML={{ __html: description }}
+                />
+              )}
+              {ctaActions.length > 0 && (
+                <div className="cmp-teaser__actions">
+                  {ctaActions.map((action, index) => (
+                    <a
+                      key={action.url || index}
+                      href={action.url}
+                    >
+                      {action.title}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <div id={id} className="cmp-teaser rounded-lg shadow-md overflow-hidden">
+    <div id={id} className={`${rootClasses.join(' ')} rounded-lg shadow-md overflow-hidden`}>
       {resolvedImage && (
         <div className="aspect-w-16 aspect-h-9">
           <img
